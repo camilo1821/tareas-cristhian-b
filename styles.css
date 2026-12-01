@@ -62,8 +62,122 @@ footer {
     position: static !important;
 }
 
+.app-footer-navbar {
+    height: 56px;
+    min-height: 56px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.app-footer-navbar .container-fluid {
+    height: 100%;
+}
+
+.app-footer-navbar .navbar-brand {
+    line-height: 1;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
 body {
     height: auto !important;
     overflow-x: hidden;
+}
+
+/* Keep the falling kraft pieces visible through the translucent main form surface.
+   The light, warm surface preserves contrast for labels and controls. */
+#formulario.card {
+    background: rgba(248, 249, 250, 0.32) !important;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 10px 28px rgba(55, 45, 38, 0.10);
+}
+
+#formulario.card .card-body {
+    background: transparent;
+}
+
+@media (max-width: 991.98px) {
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        height: auto !important;
+        overflow-y: auto;
+    }
+
+    body > .container-fluid {
+        flex: 1 0 auto;
+        min-height: 0 !important;
+        height: auto !important;
+        overflow-y: visible;
+        padding-top: 16px !important;
+        padding-bottom: 16px !important;
+    }
+
+    #formulario .card-body {
+        padding: 0.25rem;
+    }
+
+    #formulario-tarea.row {
+        --bs-gutter-y: 0.5rem;
+    }
+
+    .app-footer-navbar {
+        position: static !important;
+    }
+}
+
+@media (min-width: 992px) and (min-height: 650px) {
+    body {
+        height: 100vh !important;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) 56px;
+        overflow-y: hidden;
+    }
+
+    body > .container-fluid {
+        min-height: 0 !important;
+        height: 100%;
+        align-items: center !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        overflow-y: auto;
+    }
+
+    #lista-tareas:empty {
+        margin-top: 0 !important;
+    }
+
+    .app-footer-navbar {
+        position: fixed !important;
+    }
+}
+
+/* Wide desktop windows that are too short for the fixed grid use a normal
+   document flow, so the footer follows the form and never covers it. */
+@media (min-width: 992px) and (max-height: 649.98px) {
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        height: auto !important;
+        overflow-y: auto;
+    }
+
+    body > .container-fluid {
+        flex: 1 0 auto;
+        min-height: 0 !important;
+        height: auto !important;
+        align-items: flex-start !important;
+        overflow-y: visible;
+        padding-top: 16px !important;
+        padding-bottom: 16px !important;
+    }
+
+    .app-footer-navbar {
+        position: static !important;
+    }
 }
 
