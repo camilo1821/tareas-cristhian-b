@@ -12,7 +12,7 @@ import {
 } from "./componentes/validacion.js";
 
 const contenidoPrincipal = document.getElementById("contenido-principal");
-inicializarPapelRelleno(contenidoPrincipal, 14);
+inicializarPapelRelleno(contenidoPrincipal?.parentElement, 14);
 
 renderHeader('#app-header');
 renderFooter('#app-footer');
